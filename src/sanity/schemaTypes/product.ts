@@ -232,7 +232,7 @@ const productType = defineType({
 							title: "Stock for this colour",
 							type: "number",
 							description:
-								"Leave blank to fall back to the product-level stock below.",
+								"Leave blank to fall back to the product-level stock below. For pre-orders and pre-sales: enter how many you'll accept, 0 to stop, or leave both this and the fallback empty for no limit.",
 							validation: (Rule) => [
 								Rule.min(0).integer(),
 								Rule.custom((value) =>
@@ -293,7 +293,7 @@ const productType = defineType({
 			title: "Stock (fallback)",
 			type: "number",
 			description:
-				"Only used for colours above that have no stock of their own. Once every colour has a number, this can stay blank.",
+				"Only used for colours above that have no stock of their own. Once every colour has a number, this can stay blank. For pre-orders and pre-sales: enter how many you'll accept, 0 to stop, or leave both this and the colour stock empty for no limit.",
 			hidden: ({ document }) => isComboDoc(document),
 			validation: (Rule) => Rule.min(0),
 		}),

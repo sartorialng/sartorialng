@@ -132,12 +132,8 @@ export default function ProductDetailsClient({
 	const isOutOfStock = productIsCombo
 		? selectedSoldOut
 		: isProductSoldOut(product);
-	const canPurchaseSoldOut =
-		product?.onPreSale === true || product?.onPreOrder === true;
-	const purchaseBlocked =
-		(selectedSoldOut && !canPurchaseSoldOut) || !comboComplete;
-	const quantityCap =
-		selectedStock === null || canPurchaseSoldOut ? Infinity : selectedStock;
+	const purchaseBlocked = selectedSoldOut || !comboComplete;
+	const quantityCap = selectedStock === null ? Infinity : selectedStock;
 	const isComingSoon = product?.isComingSoon;
 	const freeGift = getFreeGift(product);
 	const priceInDollars = convertNGNtoUSD(product.price);
@@ -151,7 +147,7 @@ export default function ProductDetailsClient({
 		setSelectedColor(colorId);
 
 		const nextStock = getColorStock(product, colorId);
-		if (nextStock !== null && !canPurchaseSoldOut) {
+		if (nextStock !== null) {
 			setQuantity((q) => Math.max(1, Math.min(q, nextStock)));
 		}
 
@@ -169,7 +165,7 @@ export default function ProductDetailsClient({
 		setComboColors(next);
 
 		const cap = comboAvailability(comboItems, next);
-		if (cap !== null && !canPurchaseSoldOut) {
+		if (cap !== null) {
 			setQuantity((q) => Math.max(1, Math.min(q, Math.max(cap, 1))));
 		}
 	};
@@ -672,10 +668,7 @@ export default function ProductDetailsClient({
 								<Button
 									variant="outline"
 									className="cursor-pointer text-sartorial-green border-2 border-sartorial-green rounded-sm h-10 px-4 md:px-10 hover:bg-gray-50"
-									disabled={
-										selectedSoldOut &&
-										product.onPreSale === false
-									}
+									disabled={purchaseBlocked}
 									onClick={() => {
 										const colorInfo = productIsCombo
 											? undefined

@@ -1,6 +1,6 @@
 import { adminClient } from "../../../../sanity/lib/sanity.admin";
 import { NextRequest, NextResponse } from "next/server";
-import { getColorStock } from "@/lib/stock";
+import { getColorStock, isSoldAhead } from "@/lib/stock";
 
 type CartLine = {
 	product?: {
@@ -225,13 +225,11 @@ export async function POST(req: NextRequest) {
 			// carry the stock, and arrive as their own lines.
 			if (!group.checkStock) continue;
 
-			// Pre-sale and pre-order items are deliberately sold before the
-			// stock exists, so no count is expected for them.
-			if (product.onPreSale === true || product.onPreOrder === true) {
-				continue;
-			}
-
 			const available = availableForLine(product, group.colorId);
+
+			// A pre-order or pre-sale count is how many to accept. Left empty,
+			// there is no limit; any number, 0 included, is held to below.
+			if (available === null && isSoldAhead(product)) continue;
 
 			// No count recorded anywhere, or a colour that is no longer on the
 			// product. Refuse rather than guess — this is how a basket saved
