@@ -391,6 +391,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
 						<Button
 							className="text-[11px] md:text-base h-8 md:h-10 bg-sartorial-green hover:bg-green-800 text-white font-medium rounded-sm cursor-pointer"
 							onClick={() => setShowPreOrder(true)}
+							disabled={isOutOfStock}
 						>
 							Pre Order
 						</Button>
@@ -400,7 +401,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
 						<Button
 							className="w-full text-[11px] md:text-base h-8 md:h-10 bg-sartorial-green hover:bg-green-800 text-white font-medium rounded-sm cursor-pointer"
 							onClick={handleAddToCart}
-							disabled={isOutOfStock && !onPreOrder && !onPreSale}
+							disabled={isOutOfStock}
 						>
 							Add to box
 							<Plus className="w-4 h-4" />
@@ -412,7 +413,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
 							variant="outline"
 							className="flex-1 text-[11px] md:text-base h-8 md:h-10 border-2 border-sartorial-green hover:bg-gray-50 text-sartorial-green font-medium rounded-sm cursor-pointer"
 							onClick={handleAddToCart}
-							disabled={isOutOfStock && !onPreOrder && !onPreSale}
+							disabled={isOutOfStock}
 						>
 							<span className="hidden md:inline">
 								Add to Cart
@@ -440,7 +441,7 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
 									goToProduct();
 								}
 							}}
-							disabled={isOutOfStock && !onPreOrder && !onPreSale}
+							disabled={isOutOfStock}
 						>
 							Buy Now
 						</Button>

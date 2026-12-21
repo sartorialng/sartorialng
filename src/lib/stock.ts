@@ -50,6 +50,17 @@ export const isColorSoldOut = (
 	return stock !== null && stock <= 0;
 };
 
+/**
+ * Pre-order and pre-sale items are sold before the stock exists. Their count is
+ * how many to accept, so 0 stops them and no count at all means no limit.
+ */
+export const isSoldAhead = (
+	product:
+		| { onPreSale?: boolean | null; onPreOrder?: boolean | null }
+		| null
+		| undefined,
+): boolean => product?.onPreSale === true || product?.onPreOrder === true;
+
 /** Every colour sold out (or, with no colours, the product count is zero). */
 export const isProductSoldOut = (
 	product: StockProduct | null | undefined,
