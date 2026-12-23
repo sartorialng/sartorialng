@@ -1,5 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import type { NextFetchEvent, NextRequest } from "next/server";
+import { handleHolidayClosure } from "@/lib/holiday-closure";
 import { handleStoreLock } from "@/lib/store-lock";
 
 const isProtectedRoute = createRouteMatcher([
@@ -20,6 +21,8 @@ const clerk = clerkMiddleware(async (auth, req) => {
 });
 
 export default function proxy(req: NextRequest, event: NextFetchEvent) {
+	const closure = handleHolidayClosure(req);
+	if (closure) return closure;
 	const lock = handleStoreLock(req);
 	if (lock) return lock;
 	if (isClerkRoute(req)) return clerk(req, event);
